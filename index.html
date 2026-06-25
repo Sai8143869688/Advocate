@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Library Management System - Bar Association Portal</title>
+    
+    <!-- Meta tags for SEO -->
+    <meta name="description" content="Premium E-Library Management System for Advocates, Bar Associations, and Bar Councils. Access case laws, digital books, bare acts, and legal journals.">
+    <meta name="keywords" content="e-library, advocate, legal-tech, bar association, case law, bare acts, law journal, research paper">
+    <meta name="author" content="Bar Council IT Division">
+
+    <!-- Bootstrap 5.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- FIXED TOP NAVBAR -->
+    <nav class="navbar navbar-expand-lg fixed-top navbar-custom px-3 py-0 d-flex align-items-center justify-content-between" id="main-navbar">
+        
+        <!-- Left Side: Toggle & Brand -->
+        <div class="d-flex align-items-center gap-2">
+            <!-- Mobile Offcanvas Toggle -->
+            <button class="btn btn-link text-dark d-xl-none p-0 me-2" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebarOffcanvas" aria-controls="sidebarOffcanvas" id="mobile-sidebar-toggle">
+                <i class="bi bi-list fs-2"></i>
+            </button>
+            <a class="navbar-brand-logo text-decoration-none" href="#" id="navbar-brand">
+                <i class="bi bi-bank logo-icon"></i>
+                <span class="d-none d-sm-inline legal-serif">Bar Council <span style="color: var(--gold);">E-Library</span></span>
+                <span class="d-inline d-sm-none legal-serif">BC <span style="color: var(--gold);">Lib</span></span>
+            </a>
+        </div>
+
+        <!-- Global Search Bar -->
+        <form class="d-none d-md-flex global-search-wrapper" id="global-search-form">
+            <i class="bi bi-search"></i>
+            <input class="form-control global-search-input" type="search" placeholder="Search case citations, bare acts, journals..." aria-label="Global Search" id="global-search-input">
+        </form>
+
+        <!-- Right Side: Dark Mode, Notifications, User Profile -->
+        <div class="d-flex align-items-center gap-3">
+            
+            <!-- Dark Mode Toggle -->
+            <button class="btn btn-link p-2 theme-toggle" id="theme-toggle-btn" aria-label="Toggle Dark/Light Mode">
+                <i class="bi bi-moon-fill" style="color: var(--legal-blue);"></i>
+            </button>
+
+            <!-- Notifications Dropdown -->
+            <div class="dropdown" id="notification-dropdown">
+                <button class="btn btn-link position-relative p-2" type="button" data-bs-toggle="dropdown" aria-expanded="false" id="notif-btn" aria-label="Notifications Panel">
+                    <i class="bi bi-bell fs-5 text-secondary"></i>
+                    <span class="position-absolute top-1 start-100 translate-middle badge rounded-pill bg-danger border border-light" style="font-size: 0.65rem;">
+                        4
+                        <span class="visually-hidden">unread notifications</span>
+                    </span>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end shadow border-0 py-2" style="width: 320px; border-radius: 12px;">
+                    <li class="px-3 py-2 border-bottom d-flex justify-content-between align-items-center">
+                        <span class="fw-bold">Notifications</span>
+                        <a href="#" class="text-decoration-none text-primary-custom" style="font-size: 0.8rem;">Mark all read</a>
+                    </li>
+                    <!-- Notification List Group -->
+                    <li class="notification-item-dropdown border-bottom">
+                        <a class="dropdown-item px-3 py-2 text-wrap" href="#">
+                            <div class="d-flex justify-content-between small mb-1">
+                                <span class="fw-semibold text-danger">Due Reminder</span>
+                                <span class="text-muted">10 mins ago</span>
+                            </div>
+                            <p class="mb-0 text-muted" style="font-size: 0.8rem;">Sarkar's Law of Evidence return is due for Adv. Priyanka.</p>
+                        </a>
+                    </li>
+                    <li class="notification-item-dropdown border-bottom">
+                        <a class="dropdown-item px-3 py-2 text-wrap" href="#">
+                            <div class="d-flex justify-content-between small mb-1">
+                                <span class="fw-semibold text-success">New Circular</span>
+                                <span class="text-muted">2 hours ago</span>
+                            </div>
+                            <p class="mb-0 text-muted" style="font-size: 0.8rem;">Arbitration amendment notifications uploaded by Bar Council.</p>
+                        </a>
+                    </li>
+                    <li class="notification-item-dropdown border-bottom">
+                        <a class="dropdown-item px-3 py-2 text-wrap" href="#">
+                            <div class="d-flex justify-content-between small mb-1">
+                                <span class="fw-semibold text-primary">Arrival</span>
+                                <span class="text-muted">1 day ago</span>
+                            </div>
+                            <p class="mb-0 text-muted" style="font-size: 0.8rem;">Supreme Court Cases (SCC) Vol. 250 available digitally.</p>
+                        </a>
+                    </li>
+                    <li class="px-3 py-2 text-center">
+                        <a href="#" class="text-decoration-none text-primary-custom fw-semibold" style="font-size: 0.85rem;" onclick="switchTab('dashboard')">View All Notifications</a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Profile Dropdown -->
+            <div class="dropdown" id="profile-dropdown">
+                <button class="btn btn-link d-flex align-items-center gap-2 p-1 text-decoration-none" type="button" data-bs-toggle="dropdown" aria-expanded="false" id="user-profile-btn" aria-label="User Profile Dropdown">
+                    <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center" style="width: 36px; height: 36px; font-weight: 600; font-size: 0.9rem;">
+                        AP
+                    </div>
+                    <span class="d-none d-md-inline text-dark fw-medium" style="font-size: 0.9rem;">Adv. Prasad</span>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end shadow border-0 py-2" style="border-radius: 12px; min-width: 180px;">
+                    <li class="px-3 py-2 border-bottom">
+                        <span class="d-block fw-semibold" style="font-size: 0.875rem;">A. Prasad Rao</span>
+                        <span class="d-block text-muted" style="font-size: 0.75rem;">Enrollment: AP/4023/2012</span>
+                    </li>
+                    <li><a class="dropdown-item py-2" href="#" onclick="switchTab('settings')"><i class="bi bi-person me-2 text-muted"></i> Profile Profile</a></li>
+                    <li><a class="dropdown-item py-2" href="#" onclick="switchTab('settings')"><i class="bi bi-gear me-2 text-muted"></i> Account Settings</a></li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li><a class="dropdown-item py-2 text-danger" href="#" onclick="showToast('System Info', 'Logged out successfully', 'secondary')"><i class="bi bi-box-arrow-right me-2"></i> Logout</a></li>
+                </ul>
+            </div>
+
+        </div>
+    </nav>
+
+
+    <!-- RESPONSIVE LEFT SIDEBAR (DESKTOP) -->
+    <aside class="sidebar-wrapper d-none d-xl-flex" id="desktop-sidebar">
+        <div class="sidebar-content">
+            <nav class="nav flex-column">
+                <a href="#" class="sidebar-link active" data-tab="dashboard" id="nav-dash"><i class="bi bi-house"></i> Dashboard</a>
+                <a href="#" class="sidebar-link" data-tab="library" id="nav-lib"><i class="bi bi-bookshelf"></i> My Library</a>
+                <a href="#" class="sidebar-link" data-tab="library" id="nav-digi"><i class="bi bi-book-half"></i> Digital Books</a>
+                <a href="#" class="sidebar-link" data-tab="library" id="nav-acts"><i class="bi bi-scale"></i> Bare Acts</a>
+                <a href="#" class="sidebar-link" data-tab="dashboard" id="nav-cases"><i class="bi bi-bank2"></i> Case Laws</a>
+                <a href="#" class="sidebar-link" data-tab="library" id="nav-journ"><i class="bi bi-journal-text"></i> Legal Journals</a>
+                <a href="#" class="sidebar-link" data-tab="library" id="nav-papers"><i class="bi bi-file-earmark-medical"></i> Research Papers</a>
+                <a href="#" class="sidebar-link" data-tab="library" id="nav-fav"><i class="bi bi-star"></i> Favorites</a>
+                <a href="#" class="sidebar-link" data-tab="library" id="nav-dl"><i class="bi bi-download"></i> Downloads</a>
+                <a href="#" class="sidebar-link" data-tab="requests" id="nav-reqs"><i class="bi bi-clipboard-plus"></i> Book Requests</a>
+                <a href="#" class="sidebar-link" data-tab="members" id="nav-mems"><i class="bi bi-people"></i> Members</a>
+                <a href="#" class="sidebar-link" data-tab="reports" id="nav-reps"><i class="bi bi-bar-chart-line"></i> Reports</a>
+                <a href="#" class="sidebar-link" data-tab="settings" id="nav-sett"><i class="bi bi-gear"></i> Settings</a>
+            </nav>
+        </div>
+        <div class="sidebar-footer">
+            <a href="#" class="sidebar-link text-danger p-0" data-tab="logout" id="nav-out"><i class="bi bi-box-arrow-right"></i> Logout</a>
+        </div>
+    </aside>
+
+
+    <!-- MOBILE OFFCANVAS SIDEBAR -->
+    <div class="offcanvas offcanvas-start" tabindex="-1" id="sidebarOffcanvas" aria-labelledby="sidebarOffcanvasLabel">
+        <div class="offcanvas-header border-bottom">
+            <h5 class="offcanvas-title d-flex align-items-center gap-2" id="sidebarOffcanvasLabel">
+                <i class="bi bi-bank text-primary"></i>
+                <span class="legal-serif">E-Library Menu</span>
+            </h5>
+            <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body d-flex flex-column justify-content-between p-3">
+            <nav class="nav flex-column mb-auto">
+                <a href="#" class="sidebar-link active" data-tab="dashboard" id="mob-dash"><i class="bi bi-house"></i> Dashboard</a>
+                <a href="#" class="sidebar-link" data-tab="library" id="mob-lib"><i class="bi bi-bookshelf"></i> My Library</a>
+                <a href="#" class="sidebar-link" data-tab="library" id="mob-digi"><i class="bi bi-book-half"></i> Digital Books</a>
+                <a href="#" class="sidebar-link" data-tab="library" id="mob-acts"><i class="bi bi-scale"></i> Bare Acts</a>
+                <a href="#" class="sidebar-link" data-tab="dashboard" id="mob-cases"><i class="bi bi-bank2"></i> Case Laws</a>
+                <a href="#" class="sidebar-link" data-tab="library" id="mob-journ"><i class="bi bi-journal-text"></i> Legal Journals</a>
+                <a href="#" class="sidebar-link" data-tab="library" id="mob-papers"><i class="bi bi-file-earmark-medical"></i> Research Papers</a>
+                <a href="#" class="sidebar-link" data-tab="library" id="mob-fav"><i class="bi bi-star"></i> Favorites</a>
+                <a href="#" class="sidebar-link" data-tab="library" id="mob-dl"><i class="bi bi-download"></i> Downloads</a>
+                <a href="#" class="sidebar-link" data-tab="requests" id="mob-reqs"><i class="bi bi-clipboard-plus"></i> Book Requests</a>
+                <a href="#" class="sidebar-link" data-tab="members" id="mob-mems"><i class="bi bi-people"></i> Members</a>
+                <a href="#" class="sidebar-link" data-tab="reports" id="mob-reps"><i class="bi bi-bar-chart-line"></i> Reports</a>
+                <a href="#" class="sidebar-link" data-tab="settings" id="mob-sett"><i class="bi bi-gear"></i> Settings</a>
+            </nav>
+            <div class="border-top pt-3 mt-3">
+                <a href="#" class="sidebar-link text-danger p-0" data-tab="logout" id="mob-out"><i class="bi bi-box-arrow-right"></i> Logout</a>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- MAIN CONTENT VIEW WRAPPER -->
+    <main class="main-wrapper" id="main-content">
+        
+        <!-- 1. DASHBOARD VIEW -->
+        <div id="view-dashboard" class="view-pane">
+            
+            <!-- Statistics Cards -->
+            <div class="row g-4 mb-4">
+                <div class="col-xl-2 col-md-4 col-sm-6">
+                    <div class="stat-card">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <span class="text-muted small fw-semibold text-uppercase">Total Books</span>
+                                <h3 class="stat-card-number" id="stat-total-books">0</h3>
+                            </div>
+                            <div class="stat-card-icon">
+                                <i class="bi bi-book"></i>
+                            </div>
+                        </div>
+                        <div class="stat-card-trend mt-2 trend-up">
+                            <i class="bi bi-arrow-up-short"></i> +4.2% <span class="text-muted" style="font-size:0.75rem;">mo</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-2 col-md-4 col-sm-6">
+                    <div class="stat-card">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <span class="text-muted small fw-semibold text-uppercase">Available</span>
+                                <h3 class="stat-card-number" id="stat-available-resources">0</h3>
+                            </div>
+                            <div class="stat-card-icon">
+                                <i class="bi bi-check-circle"></i>
+                            </div>
+                        </div>
+                        <div class="stat-card-trend mt-2 trend-up">
+                            <i class="bi bi-check-all"></i> Online <span class="text-muted" style="font-size:0.75rem;">now</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-2 col-md-4 col-sm-6">
+                    <div class="stat-card">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <span class="text-muted small fw-semibold text-uppercase">Digital Docs</span>
+                                <h3 class="stat-card-number" id="stat-digital-documents">0</h3>
+                            </div>
+                            <div class="stat-card-icon">
+                                <i class="bi bi-file-earmark-pdf"></i>
+                            </div>
+                        </div>
+                        <div class="stat-card-trend mt-2 trend-up">
+                            <i class="bi bi-arrow-up-short"></i> +12% <span class="text-muted" style="font-size:0.75rem;">added</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-2 col-md-4 col-sm-6">
+                    <div class="stat-card">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <span class="text-muted small fw-semibold text-uppercase">Active Members</span>
+                                <h3 class="stat-card-number" id="stat-active-members">0</h3>
+                            </div>
+                            <div class="stat-card-icon">
+                                <i class="bi bi-people"></i>
+                            </div>
+                        </div>
+                        <div class="stat-card-trend mt-2 trend-up">
+                            <i class="bi bi-arrow-up-short"></i> +8.5% <span class="text-muted" style="font-size:0.75rem;">growth</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-2 col-md-4 col-sm-6">
+                    <div class="stat-card">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <span class="text-muted small fw-semibold text-uppercase">Downloads</span>
+                                <h3 class="stat-card-number" id="stat-downloads">0</h3>
+                            </div>
+                            <div class="stat-card-icon">
+                                <i class="bi bi-download"></i>
+                            </div>
+                        </div>
+                        <div class="stat-card-trend mt-2 trend-up">
+                            <i class="bi bi-arrow-up-short"></i> +18.4% <span class="text-muted" style="font-size:0.75rem;">mo</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-2 col-md-4 col-sm-6">
+                    <div class="stat-card">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <span class="text-muted small fw-semibold text-uppercase">Research Papers</span>
+                                <h3 class="stat-card-number" id="stat-research-papers">0</h3>
+                            </div>
+                            <div class="stat-card-icon">
+                                <i class="bi bi-file-text"></i>
+                            </div>
+                        </div>
+                        <div class="stat-card-trend mt-2 trend-down">
+                            <i class="bi bi-arrow-down-short"></i> -1.5% <span class="text-muted" style="font-size:0.75rem;">mo</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hero Search Section -->
+            <div class="hero-search-container mb-4">
+                <div class="row align-items-center">
+                    <div class="col-lg-7 text-center text-lg-start">
+                        <h1 class="hero-search-title">Find Legal Resources Instantly</h1>
+                        <p class="hero-search-subtitle">Search uncompromised digital databases of Bare Acts, supreme case citations, and bar councils archives.</p>
+                    </div>
+                </div>
+                
+                <!-- Expanded Quick Search Fields -->
+                <div class="hero-search-box mt-2">
+                    <div class="row g-3">
+                        <div class="col-md-3 col-sm-6 col-12">
+                            <label for="hero-title">Book Title / Keyword</label>
+                            <input type="text" class="form-control" id="hero-title" placeholder="e.g., Constitution, Penal Code">
+                        </div>
+                        <div class="col-md-3 col-sm-6 col-12">
+                            <label for="hero-author">Author / Editor</label>
+                            <input type="text" class="form-control" id="hero-author" placeholder="e.g., Avtar Singh, Mulla">
+                        </div>
+                        <div class="col-md-3 col-sm-6 col-12">
+                            <label for="hero-category">Law Category</label>
+                            <select class="form-select" id="hero-category">
+                                <option value="">Select Category</option>
+                                <option value="Constitution Law">Constitution Law</option>
+                                <option value="Criminal Law">Criminal Law</option>
+                                <option value="Civil Law">Civil Law</option>
+                                <option value="Corporate Law">Corporate Law</option>
+                                <option value="Cyber Law">Cyber Law</option>
+                                <option value="Intellectual Property">Intellectual Property</option>
+                                <option value="Taxation Law">Taxation Law</option>
+                                <option value="Arbitration">Arbitration</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3 col-sm-6 col-12">
+                            <label for="hero-subject">Citation Ref</label>
+                            <input type="text" class="form-control" id="hero-subject" placeholder="e.g., AIR 1973 SC 1461">
+                        </div>
+                    </div>
+                    
+                    <!-- Advanced Filters Toggle Subpanel -->
+                    <div class="collapse mt-3" id="advancedFiltersCollapse">
+                        <div class="row g-3 pt-3 border-top border-white-50">
+                            <div class="col-md-4 col-sm-6 col-12">
+                                <label for="hero-year">Publication Year</label>
+                                <select class="form-select" id="hero-year">
+                                    <option value="">Any Year</option>
+                                    <option value="2024">2024</option>
+                                    <option value="2023">2023</option>
+                                    <option value="2022">2022</option>
+                                    <option value="2021">2021</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4 col-sm-6 col-12">
+                                <label for="hero-lang">Publication Language</label>
+                                <select class="form-select" id="hero-lang">
+                                    <option value="">Any Language</option>
+                                    <option value="English">English</option>
+                                    <option value="Hindi">Hindi</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4 col-sm-12 col-12">
+                                <label for="hero-act">Bare Act Reference</label>
+                                <input type="text" class="form-control" id="hero-act" placeholder="e.g. Indian Penal Code Sec 302">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex flex-wrap justify-content-between align-items-center mt-3 pt-2">
+                        <a class="advanced-filter-btn" data-bs-toggle="collapse" href="#advancedFiltersCollapse" role="button" aria-expanded="false" aria-controls="advancedFiltersCollapse" id="adv-filter-toggle">
+                            <i class="bi bi-sliders2"></i> Toggle Advanced Filters
+                        </a>
+                        <button class="btn btn-secondary-custom px-4 py-2" id="btn-hero-search">
+                            <i class="bi bi-search me-2"></i> Query Database
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Featured Legal Resources Section -->
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h4 class="legal-serif mb-0 text-dark">Featured Legal Resources</h4>
+                <button class="btn btn-outline-primary btn-sm rounded-pill" onclick="switchTab('library')">View All Library Collections</button>
+            </div>
+            <div class="row g-4 mb-4" id="featured-books-grid">
+                <!-- Book Cards get dynamically injected here -->
+            </div>
+
+            <!-- Legal Categories Section -->
+            <h4 class="legal-serif mb-3 text-dark">Legal Categories</h4>
+            <div class="row g-3 mb-4" id="categories-grid">
+                <!-- Category cards get injected here -->
+            </div>
+
+            <!-- Recent Case Laws -->
+            <div class="table-card" id="case-laws-container">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+                    <h4 class="legal-serif mb-0 text-dark">Recent Case Laws</h4>
+                    <div class="d-flex gap-2">
+                        <input type="text" class="form-control form-control-sm table-search-input" id="case-laws-search" placeholder="Search case name...">
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-hover table-custom" id="case-laws-table">
+                        <thead>
+                            <tr>
+                                <th data-sort="name">Case Name <i class="bi bi-arrow-down-up ms-1 text-muted"></i></th>
+                                <th data-sort="citation">Citation <i class="bi bi-arrow-down-up ms-1 text-muted"></i></th>
+                                <th data-sort="court">Court <i class="bi bi-arrow-down-up ms-1 text-muted"></i></th>
+                                <th data-sort="date">Date <i class="bi bi-arrow-down-up ms-1 text-muted"></i></th>
+                                <th data-sort="category">Category <i class="bi bi-arrow-down-up ms-1 text-muted"></i></th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="case-laws-tbody">
+                            <!-- Case laws rows get injected dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+                <div class="d-flex justify-content-between align-items-center mt-3 flex-wrap gap-2">
+                    <div class="small text-muted" id="case-laws-info">Showing database queries dynamically</div>
+                    <nav aria-label="Case laws pagination">
+                        <ul class="pagination pagination-sm mb-0" id="case-laws-pagination">
+                            <!-- Pagination controls -->
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+
+            <!-- Digital Library Repositories -->
+            <h4 class="legal-serif mb-3 text-dark">Digital Library Repositories</h4>
+            <div class="row g-4 mb-4" id="digital-library-grid">
+                <!-- Document Repository Grid -->
+            </div>
+
+            <!-- Analytics and Reading History Charts -->
+            <div class="row g-4 mb-4">
+                
+                <!-- Analytics Panels -->
+                <div class="col-xl-8 col-lg-12 col-12">
+                    <div class="table-card h-100">
+                        <h4 class="legal-serif mb-4 text-dark">Reading & Library Analytics</h4>
+                        <div class="row g-3">
+                            <div class="col-md-6 col-12">
+                                <h6 class="text-muted small fw-semibold text-uppercase text-center mb-2">Most Searched Law Categories</h6>
+                                <div class="chart-container">
+                                    <canvas id="chart-categories"></canvas>
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-12">
+                                <h6 class="text-muted small fw-semibold text-uppercase text-center mb-2">Monthly PDF Document Downloads</h6>
+                                <div class="chart-container">
+                                    <canvas id="chart-downloads"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reading History Timeline -->
+                <div class="col-xl-4 col-lg-12 col-12">
+                    <div class="table-card h-100">
+                        <h4 class="legal-serif mb-3 text-dark">Recent Activity Logs</h4>
+                        <div class="timeline mt-4" id="history-timeline">
+                            <!-- Timeline elements -->
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Notifications List Group -->
+            <div class="table-card mb-4" id="notifications-panel-bottom">
+                <h4 class="legal-serif mb-3 text-dark">Official Notifications Panel</h4>
+                <div class="list-group list-group-flush" id="notifications-list-group">
+                    <div class="list-group-item notification-item border-0">
+                        <div class="notification-title text-danger">
+                            <span>Due Return Notice &bull; Adv. George Varghese</span>
+                            <span class="notification-time">10 mins ago</span>
+                        </div>
+                        <p class="notification-desc">System detected that "Mulla Code of Civil Procedure" return date was 2026-06-15. Auto-reminder sent.</p>
+                    </div>
+                    <div class="list-group-item notification-item border-0">
+                        <div class="notification-title text-success">
+                            <span>New Journal Edition &bull; Criminal Law Journal (CrLJ)</span>
+                            <span class="notification-time">2 hours ago</span>
+                        </div>
+                        <p class="notification-desc">Vol. 14, Issue 2 for June 2026 has been uploaded. Available in PDF under Digital Documents.</p>
+                    </div>
+                    <div class="list-group-item notification-item border-0">
+                        <div class="notification-title text-primary">
+                            <span>Resource Available &bull; Intellectual Property Law Manual</span>
+                            <span class="notification-time">1 day ago</span>
+                        </div>
+                        <p class="notification-desc">Your requested title "Law of Intellectual Property Rights" has been added to Library Catalog.</p>
+                    </div>
+                    <div class="list-group-item notification-item border-0">
+                        <div class="notification-title text-secondary">
+                            <span>System Security Audit</span>
+                            <span class="notification-time">2 days ago</span>
+                        </div>
+                        <p class="notification-desc">Bar Council E-Library updated database indexes for faster case laws citation searches.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- 2. LIBRARY EXPLORER VIEW -->
+        <div id="view-library" class="view-pane d-none">
+            <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+                <div>
+                    <h2 class="legal-serif mb-0 text-dark">E-Library Resources Catalog</h2>
+                    <p class="text-muted mb-0" id="catalog-results-count">Showing all resources</p>
+                </div>
+                <div class="d-flex gap-2">
+                    <button class="btn btn-outline-secondary" onclick="resetCatalogFilters()">Reset All Filters</button>
+                </div>
+            </div>
+
+            <!-- Search & Filters Header Bar -->
+            <div class="table-card mb-4">
+                <div class="row g-3">
+                    <div class="col-xl-4 col-md-12">
+                        <div class="input-group">
+                            <span class="input-group-text bg-transparent border-end-0"><i class="bi bi-search"></i></span>
+                            <input type="text" class="form-control border-start-0" placeholder="Search by title, author, description keywords..." id="search-catalog-input">
+                        </div>
+                    </div>
+                    <div class="col-xl-2 col-md-3 col-sm-6 col-12">
+                        <select class="form-select" id="filter-category">
+                            <option value="">All Categories</option>
+                            <option value="Constitution Law">Constitution Law</option>
+                            <option value="Criminal Law">Criminal Law</option>
+                            <option value="Civil Law">Civil Law</option>
+                            <option value="Corporate Law">Corporate Law</option>
+                            <option value="Cyber Law">Cyber Law</option>
+                            <option value="Intellectual Property">Intellectual Property</option>
+                            <option value="Taxation Law">Taxation Law</option>
+                            <option value="Arbitration">Arbitration</option>
+                            <option value="Labour Law">Labour Law</option>
+                        </select>
+                    </div>
+                    <div class="col-xl-2 col-md-3 col-sm-6 col-12">
+                        <input type="text" class="form-control" placeholder="Filter by Author..." id="filter-author">
+                    </div>
+                    <div class="col-xl-2 col-md-3 col-sm-6 col-12">
+                        <select class="form-select" id="filter-year">
+                            <option value="">All Years</option>
+                            <option value="2024">2024</option>
+                            <option value="2023">2023</option>
+                            <option value="2022">2022</option>
+                            <option value="2021">2021</option>
+                        </select>
+                    </div>
+                    <div class="col-xl-2 col-md-3 col-sm-6 col-12">
+                        <select class="form-select" id="filter-language">
+                            <option value="">All Languages</option>
+                            <option value="English">English</option>
+                            <option value="Hindi">Hindi</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="text-end mt-3">
+                    <button class="btn btn-primary-custom px-4" id="btn-catalog-search"><i class="bi bi-funnel me-1"></i> Apply Filters</button>
+                </div>
+            </div>
+
+            <!-- Catalog Cards Grid -->
+            <div class="row g-4 mb-4" id="catalog-books-grid">
+                <!-- Catalog books dynamically loaded -->
+            </div>
+        </div>
+
+        <!-- 3. BOOK REQUEST VIEW -->
+        <div id="view-requests" class="view-pane d-none">
+            <h2 class="legal-serif mb-2 text-dark">Acquisition Request Module</h2>
+            <p class="text-muted mb-4">Request procurement of any specific digital resources, legal journals, case commentary files, or law periodicals currently unavailable in the directory.</p>
+
+            <div class="row g-4 mb-4">
+                
+                <!-- Request Form -->
+                <div class="col-lg-6 col-12">
+                    <div class="form-card">
+                        <h4 class="legal-serif mb-4 text-dark"><i class="bi bi-file-earmark-plus me-2 text-primary"></i>New Book Procurement Form</h4>
+                        
+                        <form id="book-request-form">
+                            <div class="mb-3">
+                                <label for="req-name" class="form-label text-dark fw-medium">Resource Title <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control form-control-custom" id="req-name" required placeholder="e.g. Constitutional Law of India">
+                            </div>
+                            <div class="row g-3 mb-3">
+                                <div class="col-md-6 col-12">
+                                    <label for="req-author" class="form-label text-dark fw-medium">Author Name <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control form-control-custom" id="req-author" required placeholder="e.g. H.M. Seervai">
+                                </div>
+                                <div class="col-md-6 col-12">
+                                    <label for="req-publisher" class="form-label text-dark fw-medium">Publisher Info</label>
+                                    <input type="text" class="form-control form-control-custom" id="req-publisher" placeholder="e.g. Universal Law Pub">
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="req-category" class="form-label text-dark fw-medium">Primary Law Category <span class="text-danger">*</span></label>
+                                <select class="form-select form-control-custom" id="req-category" required>
+                                    <option value="">Select Category</option>
+                                    <option value="Constitution Law">Constitution Law</option>
+                                    <option value="Criminal Law">Criminal Law</option>
+                                    <option value="Civil Law">Civil Law</option>
+                                    <option value="Corporate Law">Corporate Law</option>
+                                    <option value="Cyber Law">Cyber Law</option>
+                                    <option value="Intellectual Property">Intellectual Property</option>
+                                    <option value="Taxation Law">Taxation Law</option>
+                                    <option value="Arbitration">Arbitration</option>
+                                    <option value="Labour Law">Labour Law</option>
+                                </select>
+                            </div>
+                            <div class="mb-4">
+                                <label for="req-desc" class="form-label text-dark fw-medium">Justification / Description</label>
+                                <textarea class="form-control form-control-custom" id="req-desc" rows="4" placeholder="Mention why this book is required for active advocacy (e.g. reference for specific civil dispute trial, exam syllabus, etc.)"></textarea>
+                            </div>
+                            <div class="d-flex gap-3">
+                                <button type="submit" class="btn btn-primary-custom flex-grow-1"><i class="bi bi-send me-1"></i> Submit Procurement Request</button>
+                                <button type="reset" class="btn btn-outline-secondary px-4">Reset</button>
+                            </div>
+                        </form>
+
+                    </div>
+                </div>
+
+                <!-- Requested History -->
+                <div class="col-lg-6 col-12">
+                    <div class="table-card h-100">
+                        <h4 class="legal-serif mb-4 text-dark"><i class="bi bi-clock-history me-2 text-primary"></i>Submitted Procurement History</h4>
+                        <div class="table-responsive">
+                            <table class="table table-hover table-custom" id="requests-history-table">
+                                <thead>
+                                    <tr>
+                                        <th>Book Name</th>
+                                        <th>Author</th>
+                                        <th>Publisher</th>
+                                        <th>Category</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="requests-tbody">
+                                    <!-- Injected from mock db -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- 4. MEMBER DIRECTORY VIEW -->
+        <div id="view-members" class="view-pane d-none">
+            <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+                <div>
+                    <h2 class="legal-serif mb-0 text-dark">Bar Association Member Directory</h2>
+                    <p class="text-muted mb-0">Manage and verify registered advocates, life members, and legal councils enrolled under E-Library access.</p>
+                </div>
+                <button class="btn btn-primary-custom" data-bs-toggle="modal" data-bs-target="#addMemberModal"><i class="bi bi-person-plus me-1"></i> Enroll New Advocate</button>
+            </div>
+
+            <div class="table-card">
+                <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+                    <h5 class="legal-serif mb-0 text-dark">Active Library Enrollment Registry</h5>
+                    <input type="text" class="form-control form-control-sm table-search-input" id="members-search" placeholder="Search by name, roll no...">
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-hover table-custom" id="members-table">
+                        <thead>
+                            <tr>
+                                <th>Advocate Name</th>
+                                <th>Enrollment Number</th>
+                                <th>Membership Type</th>
+                                <th>Status</th>
+                                <th>Enrolled Date</th>
+                            </tr>
+                        </thead>
+                        <tbody id="members-tbody">
+                            <!-- Injected from mock db -->
+                        </tbody>
+                    </table>
+                </div>
+                <div class="d-flex justify-content-between align-items-center mt-3 flex-wrap gap-2">
+                    <div class="small text-muted">Page navigation generated by Bar Council Portal</div>
+                    <nav aria-label="Member directory pagination">
+                        <ul class="pagination pagination-sm mb-0" id="members-pagination">
+                            <!-- Page controls -->
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. REPORTS GENERATOR VIEW -->
+        <div id="view-reports" class="view-pane d-none">
+            <h2 class="legal-serif mb-2 text-dark">Enterprise E-Library Reporting Panel</h2>
+            <p class="text-muted mb-4">Export audit logs, category share metrics, membership library check-ins, and data usage statistics in CSV/PDF formats.</p>
+
+            <div class="row g-4 mb-4">
+                
+                <!-- Report Generation Cards -->
+                <div class="col-xl-3 col-md-6 col-sm-12">
+                    <div class="card h-100 border-0 shadow-sm" style="border-radius:12px;">
+                        <div class="card-body p-4 d-flex flex-column justify-content-between">
+                            <div>
+                                <div class="bg-primary-subtle text-primary rounded-circle d-flex align-items-center justify-content-center mb-3" style="width:48px; height:48px;">
+                                    <i class="bi bi-file-earmark-medical fs-4"></i>
+                                </div>
+                                <h5 class="fw-bold">Resource Reports</h5>
+                                <p class="text-muted small">Index counts, categorised titles, publisher data, and digitised document metrics.</p>
+                            </div>
+                            <button class="btn btn-outline-primary btn-sm mt-3 w-100" onclick="showToast('Exporting Report', 'Generating Resource Index Audit Log as PDF...', 'primary')">
+                                <i class="bi bi-filetype-pdf me-1"></i> Download PDF Report
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-xl-3 col-md-6 col-sm-12">
+                    <div class="card h-100 border-0 shadow-sm" style="border-radius:12px;">
+                        <div class="card-body p-4 d-flex flex-column justify-content-between">
+                            <div>
+                                <div class="bg-warning-subtle text-warning rounded-circle d-flex align-items-center justify-content-center mb-3" style="width:48px; height:48px;">
+                                    <i class="bi bi-download fs-4"></i>
+                                </div>
+                                <h5 class="fw-bold">Download Logs</h5>
+                                <p class="text-muted small">Monthly logs detailing the most downloaded books, Bare Acts, and citation folders.</p>
+                            </div>
+                            <button class="btn btn-outline-primary btn-sm mt-3 w-100" onclick="showToast('Exporting Report', 'Generating Download Analytics Log as Excel...', 'success')">
+                                <i class="bi bi-filetype-csv me-1"></i> Download CSV Report
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-xl-3 col-md-6 col-sm-12">
+                    <div class="card h-100 border-0 shadow-sm" style="border-radius:12px;">
+                        <div class="card-body p-4 d-flex flex-column justify-content-between">
+                            <div>
+                                <div class="bg-info-subtle text-info rounded-circle d-flex align-items-center justify-content-center mb-3" style="width:48px; height:48px;">
+                                    <i class="bi bi-people fs-4"></i>
+                                </div>
+                                <h5 class="fw-bold">Membership Analytics</h5>
+                                <p class="text-muted small">Advocate enrollment, system logins, average sessions, and search volumes.</p>
+                            </div>
+                            <button class="btn btn-outline-primary btn-sm mt-3 w-100" onclick="showToast('Exporting Report', 'Generating Bar Members Engagement Index...', 'primary')">
+                                <i class="bi bi-filetype-pdf me-1"></i> Download PDF Report
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-xl-3 col-md-6 col-sm-12">
+                    <div class="card h-100 border-0 shadow-sm" style="border-radius:12px;">
+                        <div class="card-body p-4 d-flex flex-column justify-content-between">
+                            <div>
+                                <div class="bg-success-subtle text-success rounded-circle d-flex align-items-center justify-content-center mb-3" style="width:48px; height:48px;">
+                                    <i class="bi bi-activity fs-4"></i>
+                                </div>
+                                <h5 class="fw-bold">Usage Metrics</h5>
+                                <p class="text-muted small">Aggregated traffic analysis, load distribution, and server latency indices.</p>
+                            </div>
+                            <button class="btn btn-outline-primary btn-sm mt-3 w-100" onclick="showToast('Exporting Report', 'Generating Server Load Audit...', 'success')">
+                                <i class="bi bi-filetype-csv me-1"></i> Download CSV Report
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dynamic Interactive Analytics Dashboard -->
+            <div class="table-card">
+                <h4 class="legal-serif mb-4 text-dark"><i class="bi bi-graph-up-arrow me-2 text-primary"></i>Real-time Engagement Matrix</h4>
+                <div class="row g-4">
+                    <div class="col-lg-6 col-12">
+                        <h6 class="text-muted small fw-semibold text-uppercase text-center mb-3">Resource Usage Breakdown</h6>
+                        <div class="chart-container">
+                            <canvas id="chart-usage"></canvas>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 col-12">
+                        <h6 class="text-muted small fw-semibold text-uppercase text-center mb-3">Year-Over-Year Member Growth</h6>
+                        <div class="chart-container">
+                            <canvas id="chart-members"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- 6. SETTINGS VIEW -->
+        <div id="view-settings" class="view-pane d-none">
+            <h2 class="legal-serif mb-2 text-dark">Portal Configuration & Settings</h2>
+            <p class="text-muted mb-4">Manage notification alerts, toggle display parameters, review API sync, and handle credential configurations.</p>
+            
+            <div class="row g-4">
+                <div class="col-md-6 col-12">
+                    <div class="form-card">
+                        <h4 class="legal-serif mb-3 text-dark">Advocate Profile</h4>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Advocate Name</label>
+                            <input type="text" class="form-control form-control-custom" value="A. Prasad Rao" disabled>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Enrollment ID</label>
+                            <input type="text" class="form-control form-control-custom" value="AP/4023/2012" disabled>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Official Email</label>
+                            <input type="email" class="form-control form-control-custom" value="prasad.rao@barassociation.ap.gov.in" disabled>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Library Tier</label>
+                            <span class="d-block badge badge-gold bg-transparent text-start w-50"><i class="bi bi-award-fill"></i> Lifetime Gold Member</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-12">
+                    <div class="form-card h-100">
+                        <h4 class="legal-serif mb-3 text-dark">Preferences</h4>
+                        <div class="form-check form-switch mb-3">
+                            <input class="form-check-input" type="checkbox" id="pref-email-notif" checked>
+                            <label class="form-check-label fw-semibold" for="pref-email-notif">Email Procurement Notifications</label>
+                            <p class="text-muted small">Receive automatic emails when requested legal codes are published.</p>
+                        </div>
+                        <div class="form-check form-switch mb-3">
+                            <input class="form-check-input" type="checkbox" id="pref-sms-alert" checked>
+                            <label class="form-check-label fw-semibold" for="pref-sms-alert">SMS Citation Reminders</label>
+                            <p class="text-muted small">Get return notifications 48 hours prior to due dates via registered SMS.</p>
+                        </div>
+                        <div class="form-check form-switch mb-4">
+                            <input class="form-check-input" type="checkbox" id="pref-hifi-charts" checked>
+                            <label class="form-check-label fw-semibold" for="pref-hifi-charts">High Fidelity Dashboard Rendering</label>
+                            <p class="text-muted small">Turn off if charts experience stutter on legacy hardware.</p>
+                        </div>
+                        <button class="btn btn-primary-custom w-100" onclick="showToast('Preferences Saved', 'All portal variables successfully written to LocalStorage.', 'success')">
+                            Save System Preferences
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 7. PLACEHOLDER VIEW -->
+        <div id="view-placeholder" class="view-pane d-none">
+            <div class="table-card py-5 text-center">
+                <i class="bi bi-clock-history fs-1 text-primary mb-3"></i>
+                <h2 class="legal-serif text-dark" id="placeholder-title">Section Title</h2>
+                <p class="text-muted">This module is currently synced dynamically with the primary legal catalogue.</p>
+                <button class="btn btn-primary-custom mt-3" onclick="switchTab('dashboard')">Return to Dashboard Overview</button>
+            </div>
+        </div>
+
+    </main>
+
+
+    <!-- ENROLL ADVOCATE MODAL -->
+    <div class="modal fade" id="addMemberModal" tabindex="-1" aria-labelledby="addMemberModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content shadow-lg border-0" style="border-radius:12px;">
+                <div class="modal-header border-bottom">
+                    <h5 class="modal-title legal-serif text-dark" id="addMemberModalLabel"><i class="bi bi-person-plus-fill text-primary me-2"></i>Enroll New Advocate</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <form id="add-member-form">
+                        <div class="mb-3">
+                            <label for="m-name" class="form-label fw-semibold">Advocate Full Name <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control form-control-custom" id="m-name" required placeholder="e.g. Srikrishna Murthy">
+                        </div>
+                        <div class="mb-3">
+                            <label for="m-enroll" class="form-label fw-semibold">State Bar Enrollment ID <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control form-control-custom" id="m-enroll" required placeholder="e.g. AP/5042/2016">
+                        </div>
+                        <div class="mb-4">
+                            <label for="m-type" class="form-label fw-semibold">Membership Plan</label>
+                            <select class="form-select form-control-custom" id="m-type">
+                                <option value="Ordinary Member">Ordinary Member (Yearly)</option>
+                                <option value="Life Member">Life Member (Permanent)</option>
+                            </select>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-primary-custom flex-grow-1">Confirm Enrollment</button>
+                            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- FLOATING TOAST CONTAINERS -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3" id="toast-container-root">
+        <!-- Dynamic toasts get injected here -->
+    </div>
+
+
+    <!-- FOOTER -->
+    <footer class="footer-custom" id="footer-section">
+        <div class="container-fluid px-4">
+            <div class="row g-4">
+                
+                <div class="col-lg-4 col-md-12">
+                    <div class="footer-title d-flex align-items-center gap-2">
+                        <i class="bi bi-bank text-primary"></i>
+                        <span class="legal-serif fw-bold">Advocates Portal E-Library</span>
+                    </div>
+                    <p class="mb-3 text-muted small">An enterprise-level digital legal-tech repository offering citation directories, supreme judgments archives, and Bare Acts reference folders. Built to empower Bar Association councils and legal practitioners with instant, uncompromised case indexes.</p>
+                </div>
+
+                <div class="col-lg-2 col-md-4 col-sm-6">
+                    <div class="footer-title">Repositories</div>
+                    <ul class="footer-links">
+                        <li><a href="#" onclick="switchTab('library')">Bare Acts Database</a></li>
+                        <li><a href="#" onclick="switchTab('dashboard')">Landmark Precedents</a></li>
+                        <li><a href="#" onclick="switchTab('library')">Legal Periodicals</a></li>
+                        <li><a href="#" onclick="switchTab('library')">Law Journals</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-2 col-md-4 col-sm-6">
+                    <div class="footer-title">Association Services</div>
+                    <ul class="footer-links">
+                        <li><a href="#" onclick="switchTab('requests')">Book Procurement</a></li>
+                        <li><a href="#" onclick="switchTab('members')">Advocates Roll</a></li>
+                        <li><a href="#" onclick="switchTab('reports')">Library Analytics</a></li>
+                        <li><a href="#" onclick="switchTab('settings')">Settings Panel</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-4 col-md-4 col-12">
+                    <div class="footer-title">Contact Support</div>
+                    <p class="mb-2 small"><i class="bi bi-geo-alt me-2 text-primary"></i> Bar Council HQ, High Court Complex, Amaravati, AP, India</p>
+                    <p class="mb-2 small"><i class="bi bi-envelope me-2 text-primary"></i> elibrary-support@barassociation.ap.gov.in</p>
+                    <p class="mb-0 small"><i class="bi bi-telephone me-2 text-primary"></i> +91 863 244 5022 (09:30 AM - 05:30 PM IST)</p>
+                </div>
+
+            </div>
+            
+            <hr class="my-4" style="opacity: 0.1;">
+            
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+                <span class="small text-muted">&copy; 2026 Bar Council E-Library Registry. All rights reserved.</span>
+                <div class="d-flex gap-3 small">
+                    <a href="#" class="text-decoration-none text-muted" onclick="showToast('Disclaimer', 'This digital portal is for informational use by verified advocates only.', 'secondary')">Terms & Conditions</a>
+                    <span class="text-muted">|</span>
+                    <a href="#" class="text-decoration-none text-muted" onclick="showToast('Privacy Policy', 'Data is protected under Bar Council Privacy Regulations 2026.', 'secondary')">Privacy Policy</a>
+                </div>
+            </div>
+
+        </div>
+    </footer>
+
+
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Bootstrap 5.3 JS Bundle (includes Popper.js) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+    <!-- Custom Scripts -->
+    <script src="scripts.js"></script>
+
+</body>
+</html>
